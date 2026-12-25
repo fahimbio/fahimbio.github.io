@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn" data-t="premium">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fahim — Bio</title>
+<style>
+:root{--bg:#0a1228;--card:#121d3b;--ink:#f3eedf;--acc:#e0b354;--on:#0a1228;--line:#2b3a63}
+[data-t=clean]{--bg:#f5f8fb;--card:#fff;--ink:#27333f;--acc:#2b79b8;--on:#fff;--line:#d5dfe8}
+[data-t=gradient]{--bg:linear-gradient(150deg,#1d2a78,#5b2487) fixed;--card:#ffffff17;--ink:#fff;--acc:#8fd8ff;--on:#14184a;--line:#ffffff33}
+[data-t=glass]{--bg:linear-gradient(135deg,#a8d8ea,#d9c2f0,#f7c9d4) fixed;--card:#ffffff66;--ink:#1d2140;--acc:#4b3bb3;--on:#fff;--line:#ffffffcc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hind Siliguri",system-ui,sans-serif;min-height:100vh}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:14px;overflow-x:auto;padding:10px 16px;background:var(--card);backdrop-filter:blur(12px);white-space:nowrap}
+a{color:var(--acc)}nav a{text-decoration:none}
+main{max-width:720px;margin:auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;backdrop-filter:blur(12px);scroll-margin-top:56px}
+h1{font-size:2.4rem;margin:8px 0}h2{margin:0 0 8px;color:var(--acc)}
+.home{text-align:center}
+#me{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--acc)}
+button,.btn,select,input,textarea{font:inherit;border-radius:10px;border:1px solid var(--line);padding:9px 14px}
+button,.btn{background:var(--acc);color:var(--on);text-decoration:none;display:inline-block;margin:4px;cursor:pointer}
+input,textarea{width:100%;margin:5px 0;background:#fff;color:#111}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+#cal .now{background:var(--acc);color:var(--on);border-radius:8px}
+</style>
+</head>
+<body>
+<nav></nav>
+<main>
+<section id="home" class="home">
+<img id="me" alt="আমার ছবি">
+<h1 id="name"></h1>
+<p data-en="Welcome! I'm a student who loves learning new things.">স্বাগতম! আমি একজন শিক্ষার্থী, নতুন কিছু শিখতে ভালোবাসি।</p>
+<p data-en="My goal is to build useful things with technology.">আমার লক্ষ্য প্রযুক্তি দিয়ে কাজের কিছু তৈরি করা।</p>
+<a class="btn" href="#upload" data-en="Upload photos">ছবি আপলোড করুন</a>
+<a class="btn" id="cv" download data-en="Download CV">CV ডাউনলোড</a>
+<div><button id="lang">English</button><button id="mode">☀️ / 🌙</button>
+<select id="theme" aria-label="থিম"><option value="premium">Dark Premium</option><option value="clean">Clean Minimal</option><option value="gradient">Modern Gradient</option><option value="glass">Glassmorphism</option></select></div>
+</section>
+
+<section id="upload">
+<h2 data-en="Upload photos, audio, video">ছবি, গান, ভিডিও আপলোড</h2>
+<p data-en="Files go straight to my private Dropbox. No login needed.">ফাইল সরাসরি আমার ব্যক্তিগত Dropbox-এ জমা হবে। লগইন লাগবে না।</p>
+<a class="btn" id="up" target="_blank" rel="noopener" data-en="Choose files and upload">ফাইল বেছে আপলোড করুন</a>
+</section>
+
+<section id="gallery"><h2 data-en="Photo gallery">ফটো গ্যালারি</h2><div id="gal"></div></section>
+
+<section id="about"><h2 data-en="About me">আমার সম্পর্কে</h2>
+<p data-en="Introduction: write here">পরিচয়: এখানে লিখুন</p>
+<p data-en="Hobbies: photography, travel">শখ: ছবি তোলা, ভ্রমণ</p>
+<p data-en="Future plan: write here">ভবিষ্যৎ পরিকল্পনা: এখানে লিখুন</p></section>
+
+<section id="skills"><h2 data-en="Skills">দক্ষতা</h2><ul>
+<li>Computer: MS Office, Internet</li><li>Language: বাংলা, English</li><li>Technical: HTML, CSS</li><li data-en="Other: teamwork">অন্যান্য: দলগত কাজ</li></ul></section>
+
+<section id="education"><h2 data-en="Education">শিক্ষা</h2><ul>
+<li data-en="SSC: school, year">SSC: স্কুল, সাল</li><li data-en="HSC: college, year">HSC: কলেজ, সাল</li><li data-en="Current study: write here">বর্তমান পড়াশোনা: এখানে লিখুন</li><li data-en="Courses and certificates">কোর্স ও সার্টিফিকেট</li></ul></section>
+
+<section id="projects"><h2 data-en="My projects">আমার কাজ</h2><ul>
+<li data-en="My website">আমার ওয়েবসাইট</li><li data-en="Designs">বিভিন্ন ডিজাইন</li><li data-en="Practice projects">শেখার সময়ের প্রজেক্ট</li><li data-en="Future work samples">ভবিষ্যতের কাজের নমুনা</li></ul></section>
+
+<section id="today"><h2 data-en="Today">আজ</h2>
+<h3 id="clock"></h3><p id="date"></p><div id="cal"></div>
+<p id="weather">আবহাওয়া লোড হচ্ছে…</p></section>
+
+<section id="contact"><h2 data-en="Contact me">যোগাযোগ</h2>
+<p id="links"></p>
+<form id="form"><input id="who" required placeholder="Name / নাম"><textarea id="msg" required rows="3" placeholder="Message / বার্তা"></textarea><button data-en="Send by email">ইমেইলে পাঠান</button></form>
+<p><img id="count" alt="visitor counter"></p></section>
+</main>
+<script>
+// ===== শুধু এই অংশে নিজের তথ্য বসান =====
+const C={
+ name:"Fahim",
+ photo:"me.jpg",
+ cv:"cv.pdf",
+ upload:"",          // Dropbox File Request লিংক
+ gallery:[],         // যেমন: ["photo1.jpg","photo2.jpg"]
+ email:"you@example.com",
+ whatsapp:"8801XXXXXXXXX",
+ facebook:"https://facebook.com/",
+ linkedin:"https://linkedin.com/",
+ lat:23.81, lon:90.41, city:"ঢাকা"
+};
+const $=s=>document.querySelector(s), root=document.documentElement;
+$('#name').textContent=C.name; $('#me').src=C.photo; $('#cv').href=C.cv;
+if(C.upload)$('#up').href=C.upload;
+else $('#up').onclick=()=>alert('আগে কোডে Dropbox File Request লিংক বসান');
+$('#gal').innerHTML=C.gallery.map(s=>`<a href="${s}" target="_blank"><img src="${s}" loading="lazy" alt=""></a>`).join('')||'এখনো কোনো ছবি যোগ করা হয়নি।';
+$('nav').innerHTML=['home','upload','gallery','about','skills','education','projects','contact'].map(i=>`<a href="#${i}">${i[0].toUpperCase()+i.slice(1)}</a>`).join('');
+$('#links').innerHTML=[['Email','mailto:'+C.email],['WhatsApp','https://wa.me/'+C.whatsapp],['Facebook',C.facebook],['LinkedIn',C.linkedin]].map(([n,u])=>`<a class="btn" href="${u}" target="_blank">${n}</a>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();location.href=`mailto:${C.email}?subject=${encodeURIComponent($('#who').value)}&body=${encodeURIComponent($('#msg').value)}`};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const theme=t=>{root.dataset.t=t;$('#theme').value=t;save('t',t)};
+$('#theme').onchange=e=>theme(e.target.value);
+$('#mode').onclick=()=>theme(['premium','gradient'].includes(root.dataset.t)?'clean':'premium');
+try{theme(localStorage.getItem('t')||'premium')}catch(e){}
+let en=false;
+$('#lang').onclick=()=>{en=!en;document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.bn??=el.textContent;el.textContent=en?el.dataset.en:el.dataset.bn});$('#lang').textContent=en?'বাংলা':'English'};
+setInterval(()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString('bn-BD');$('#date').textContent=d.toLocaleDateString('bn-BD',{dateStyle:'full'})},1000);
+const d=new Date(),y=d.getFullYear(),m=d.getMonth();
+let h=['র','সো','ম','বু','বৃ','শু','শ'].map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(new Date(y,m,1).getDay());
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++)h+=`<span class="${i==d.getDate()?'now':''}">${i.toLocaleString('bn-BD')}</span>`;
+$('#cal').innerHTML=h;
+fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lat}&longitude=${C.lon}&current=temperature_2m`).then(r=>r.json()).then(j=>$('#weather').textContent=`${C.city}: ${j.current.temperature_2m}°C`).catch(()=>$('#weather').textContent='আবহাওয়া পাওয়া যায়নি');
+if(location.protocol.startsWith('http'))$('#count').src='https://hits.sh/'+location.host+location.pathname+'.svg?label=visitors';else $('#count').remove();
+</script>
+</body>
+</html>
