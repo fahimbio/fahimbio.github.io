@@ -27,13 +27,20 @@ input,textarea{width:100%;margin:5px 0;background:#fff;color:#111}
 #cal .now{background:var(--acc);color:var(--on);border-radius:8px}
 </style>
 </head>
+ <script>
+(()=>{
+const h=new Date().getHours();
+const g=h<5?'শুভ রাত্রি 🌙':h<12?'শুভ সকাল 🌅':h<17?'শুভ অপরাহ্ন ☀️':h<19?'শুভ সন্ধ্যা 🌇':'facebookwww 🌙';
+document.getElementById('name').insertAdjacentHTML('beforebegin','<h3>'+g+'</h3>');
+})();
+</script>
 <body>
  <div id="gate" style="position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1228,#3b2070);color:#fff;text-align:center;padding:20px">
 <div style="border:2px solid #e0b354;border-radius:20px;padding:24px;width:100%;max-width:340px">
-<h2>🔐 স্বাগতম 🤩 </h2>
+<h2> 👏 স্বাগতম 🤩 </h2>
 <p> এই তুমি এখানে কেন প্রবেশ করতে চাও? সত্যিই কি ঢুকতে পারবা?? 🤠 </p>
-<div id="gask"><button id="gyes">হ্যাঁ রে  ভাই 🥳 </button><button id="gno">না ভাইয়া 🙁 </button></div>
-<div id="gpass" hidden><input id="gin" type="password" placeholder=" সিওর পারবা? লিখোতো "><button id="ggo">এখানে চাপ মারো 👍 </button></div>
+<div id="gask"><button id="gyes">হ্যাঁ রে  ভাই 👍 </button><button id="gno">না ভাইয়া 🙁 </button></div>
+<div id="gpass" hidden><input id="gin" type="password" placeholder=" সিওর পারবা? 🫵 "><button id="ggo">এখানে চাপ মারো 🫳 </button></div>
 <p id="gmsg" style="word-break:break-all"></p>
 </div></div>
 <script>
@@ -47,7 +54,7 @@ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(q('gin').v
 const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');
 if(!H)q('gmsg').textContent=x;
 else if(x===H)q('gate').remove();
-else q('gmsg').textContent='এই পাসওয়ার্ড ভুল 👎';
+else q('gmsg').textContent='পাসওয়ার্ডটা ভুল  👎';
 };
 })();
 </script>
@@ -59,7 +66,7 @@ else q('gmsg').textContent='এই পাসওয়ার্ড ভুল 👎
 <p data-en="My goal is to build useful things with technology.">আমি চাই সবাই সাবলম্বি হোক।</p>
 <a class="btn" href="#upload" data-en="Upload photos">ছবি আপলোড করুন ভাইয়া! </a>
 <a class="btn" id="cv" download data-en="Download CV">CV ডাউনলোড করবা নাকি? </a>
-<div><button id="lang">English</button><button id="mode">লাইট☀️ / কালো🌙</button>
+<div><button id="lang">English</button><button id="mode"> সাদা ⚪ / কালা⚫</button>
 <select id="theme" aria-label="থিম"><option value="premium">Dark Premium</option><option value="clean">Clean Minimal</option><option value="gradient">Modern Gradient</option><option value="glass">Glassmorphism</option></select></div>
 </section>
 
@@ -69,7 +76,7 @@ else q('gmsg').textContent='এই পাসওয়ার্ড ভুল 👎
 <a class="btn" id="up" target="_blank" rel="noopener" data-en="Choose files and upload">ফাইল বেছে আপলোড করুন</a>
 </section>
 
-<section id="gallery"><h2 data-en="Photo gallery">ফাহিমের যতো আজগুবি ফটো😀 </h2><div id="gal"></div></section>
+<section id="gallery"><h2 data-en="Photo gallery">ফাহিমের যতো আজগুবি ফটো 😁 </h2><div id="gal"></div></section>
 
 <section id="about"><h2 data-en="About me">আমার সম্পর্কে</h2>
 <p>স্বাগতম আমার ব্যক্তিগত ওয়েবসাইটে! 🫶 </p>
@@ -91,11 +98,11 @@ else q('gmsg').textContent='এই পাসওয়ার্ড ভুল 👎
 
 <section id="today"><h2 data-en="Today">বর্তমান সময় ও আজকের তারিখ</h2>
 <h3 id="clock"></h3><p id="date"></p><div id="cal"></div>
-<p id="weather">আবহাওয়া লোড হচ্ছে…</p></section>
+<p id="weather">আবহাওয়ার খবর আইতাছে 🌈…</p></section>
 
-<section id="contact"><h2 data-en="Contact me">ফাহিমের সাথে যোগাযোগ</h2>
+<section id="contact"><h2 data-en="Contact me">যোগাযোগ করবা? 💬, </h2>
 <p id="links"></p>
-<form id="form"><input id="who" required placeholder="Name / নাম"><textarea id="msg" required rows="3" placeholder="Message / বার্তা"></textarea><button data-en="Send by email">ইমেইলে পাঠান</button></form>
+<form id="form"><input id="who" required placeholder="Name / তোমার নাম কি গো "><textarea id="কি বলবা এখানে লিখো ✍️" required rows="3" placeholder="Message / বার্তা"></textarea><button data-en="Send by email">ইমেইলে পাঠাও ভাই 📧 </button></form>
 <p><img id="count" alt="visitor counter"></p></section>
 </main>
 <script>
@@ -107,7 +114,7 @@ const C={
  upload:"https://www.dropbox.com/request/2ee7611z3phfgvt7mbc6",          // Dropbox File Request লিংক
  email:"mr12fahim@gmail.com",
  whatsapp:"8801647593801",
- facebook:"https://facebook.com/",
+ facebook:"https://www.facebook.com/amiiifahim",
  lat:22.87, lon:91.10 , city:"নোয়াখালী"
 };
 const $=s=>document.querySelector(s), root=document.documentElement;
