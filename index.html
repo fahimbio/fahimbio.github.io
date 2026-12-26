@@ -34,6 +34,7 @@ const g=h<5?'শুভ রাত্রি 🌙':h<12?'শুভ সকাল �
 document.getElementById('name').insertAdjacentHTML('beforebegin','<h3>'+g+'</h3>');
 })();
 </script>
+ 
 <body>
  <div id="gate" style="position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1228,#3b2070);color:#fff;text-align:center;padding:20px">
 <div style="border:2px solid #e0b354;border-radius:20px;padding:24px;width:100%;max-width:340px">
@@ -139,6 +140,21 @@ for(let i=1;i<=new Date(y,m+1,0).getDate();i++)h+=`<span class="${i==d.getDate()
 $('#cal').innerHTML=h;
 fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lat}&longitude=${C.lon}&current=temperature_2m`).then(r=>r.json()).then(j=>$('#weather').textContent=`${C.city}: ${j.current.temperature_2m}°C`).catch(()=>$('#weather').textContent='আবহাওয়া পাওয়া যায়নি');
 if(location.protocol.startsWith('http'))$('#count').src='https://hits.sh/'+location.host+location.pathname+'.svg?label=visitors';else $('#count').remove();
+</script>
+ <script>
+(()=>{
+const D={
+PSC:{img:[],text:""},
+JSC:{img:[],text:""},
+SSC:{img:["ssc1.jpg","ssc2.jpg","ssc3.jpg","ssc4.jpg","ssc5.jpg","ssc6.jpg"],text:""},
+HSC:{img:[],text:""}
+};
+document.querySelectorAll('#education li').forEach(li=>{
+const d=D[li.textContent.trim().slice(0,3)];
+if(!d)return;
+li.innerHTML='<details><summary style="text-decoration:underline">'+li.innerHTML+'</summary><p>'+d.text+'</p>'+d.img.map(s=>'<a href="'+s+'" target="_blank"><img src="'+s+'" style="width:100%;margin:4px 0"></a>').join('')+'</details>';
+});
+})();
 </script>
 </body>
 </html>
