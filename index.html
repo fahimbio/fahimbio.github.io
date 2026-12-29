@@ -73,7 +73,7 @@ else q('gmsg').textContent='পাসওয়ার্ডটা ভুল  👎
 
 <section id="upload">
 <h2 data-en="Upload photos, audio, video">ছবি, গান, ভিডিও আপলোড</h2>
-<p data-en="Files go straight to my private Dropbox. No login needed.">ফাইল সরাসরি আমার ব্যক্তিগত Dropbox-এ জমা হবে। লগইন লাগবেই না ভাই।</p>
+<p data-en="Files come straight to me. No login needed.">ফাইল সরাসরি আমার কাছেই জমা হবে। লগইন লাগবেই না ভাই। 🤫 </p>
 <a class="btn" id="up" target="_blank" rel="noopener" data-en="Choose files and upload">ফাইল বেছে আপলোড করুন</a>
 </section>
 
@@ -103,7 +103,7 @@ else q('gmsg').textContent='পাসওয়ার্ডটা ভুল  👎
 
 <section id="contact"><h2 data-en="Contact me">যোগাযোগ করবা? 💬, </h2>
 <p id="links"></p>
-<form id="form"><input id="who" required placeholder="Name / তোমার নাম কি গো "><textarea id="কি বলবা এখানে লিখো ✍️" required rows="3" placeholder="Message / বার্তা"></textarea><button data-en="Send by email">ইমেইলে পাঠাও ভাই 📧 </button></form>
+<form id="form"><input id="who" required placeholder="Name / তোমার নাম কি গো "><textarea id="msg" required rows="3" placeholder="Message / বার্তা"></textarea><button data-en="Send by email">ইমেইলে পাঠাও ভাই 📧 </button></form>
 <p><img id="count" alt="visitor counter"></p></section>
 </main>
 <script>
@@ -155,6 +155,32 @@ const d=D[li.textContent.trim().slice(0,3)];
 if(!d)return;
 li.innerHTML='<details><summary style="text-decoration:underline">'+li.innerHTML+'</summary><p>'+d.text+'</p>'+d.img.map(s=>'<a href="'+s+'" target="_blank"><img src="'+s+'" style="width:100%;margin:4px 0"></a>').join('')+'</details>';
 });
+})();
+</script>
+ <script>
+(()=>{
+const CLOUD="sklyqzo8", PRESET="fahim_upload";
+const b=document.getElementById('up');
+const f=document.createElement('input');
+f.type='file';f.multiple=true;f.hidden=true;
+f.accept='image/*,audio/*,video/*';
+document.body.appendChild(f);
+b.removeAttribute('href');b.removeAttribute('target');
+b.onclick=e=>{e.preventDefault();f.click()};
+f.onchange=async()=>{
+const label=b.textContent;let ok=0;
+b.textContent='আপলোড হচ্ছে...';
+for(const x of f.files){
+const d=new FormData();
+d.append('file',x);d.append('upload_preset',PRESET);
+try{
+const r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/auto/upload',{method:'POST',body:d});
+if(r.ok)ok++;
+}catch(err){}
+}
+alert(f.files.length+'টার মধ্যে '+ok+'টা জমা হয়েছে');
+b.textContent=label;f.value='';
+};
 })();
 </script>
 </body>
