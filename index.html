@@ -251,5 +251,47 @@ document.body.appendChild(up);
 addEventListener('scroll',()=>{up.style.display=scrollY>400?'block':'none'});
 })();
 </script>
+<script>
+(()=>{
+const p=document.querySelector('#home p');
+const wait=setInterval(()=>{
+if(document.getElementById('gate'))return;
+clearInterval(wait);
+const full=p.textContent,chars=Array.from(full);
+p.dataset.bn=full;
+p.style.minHeight=p.offsetHeight+'px';
+let k=0,shown='';
+p.textContent='';
+const t=setInterval(()=>{
+if(p.textContent!==shown||k>=chars.length){clearInterval(t);return}
+shown+=chars[k++];
+p.textContent=shown;
+},70);
+},300);
+const places=[
+['স্টেডিয়াম',/^stodium/i,""],
+['মসজিদ',/^mosjid/i,""],
+['তিনজন',/^3 man/i,""],
+['পার্ক',/^park/i,""],
+['ফুড ফরেস্ট',/^food/i,""],
+['নবাব রেস্টুরেন্ট',/^nobab/i,""],
+['রেল লাইন',/^rail/i,""],
+['চন্দ্রনাথ পাহাড়',/^chandranath/i,""],
+['গুচ্ছগ্রাম',/^gucchagram/i,""]
+];
+fetch('https://api.github.com/repos/fahimbio/fahimbio.github.io/contents/')
+.then(r=>r.json()).then(files=>{
+const num=s=>+((s.match(/(\d+)\.\w+$/)||[])[1]||999);
+const names=files.map(f=>f.name).sort((a,b)=>num(a)-num(b));
+const sec=document.createElement('section');
+sec.innerHTML='<h2>স্মৃতির পাতা 📖</h2>'+places.map(([title,re,story])=>{
+const pics=names.filter(n=>re.test(n));
+if(!pics.length)return '';
+return '<details><summary style="padding:8px 0">'+title+'</summary><p>'+story+'</p>'+pics.map(n=>'<a href="'+encodeURIComponent(n)+'"><img src="'+encodeURIComponent(n)+'" loading="lazy" alt="" style="width:100%;margin:4px 0"></a>').join('')+'</details>';
+}).join('');
+document.getElementById('gallery').after(sec);
+});
+})();
+</script>
 </body>
 </html>
