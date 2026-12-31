@@ -207,5 +207,49 @@ box.innerHTML=h||'কিছু পাই নাই ✋;
 };
 })();
 </script>
+<script>
+(()=>{
+fetch('https://api.github.com/repos/fahimbio/fahimbio.github.io/contents/')
+.then(r=>r.json()).then(files=>{
+const num=s=>+((s.match(/(\d+)\.\w+$/)||[])[1]||999);
+document.getElementById('gal').innerHTML=files.map(f=>f.name)
+.filter(n=>/\.(jpe?g|png)$/i.test(n)&&!/^(ss|psc|jsc|hsc|me\.)/i.test(n))
+.sort((a,b)=>num(a)-num(b))
+.map(n=>'<a href="'+encodeURIComponent(n)+'"><img src="'+encodeURIComponent(n)+'" loading="lazy" alt=""></a>')
+.join('');
+});
+const box=document.createElement('div'),big=document.createElement('img');
+box.style.cssText='position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;touch-action:none';
+big.style.cssText='max-width:100%;max-height:100%';
+box.appendChild(big);document.body.appendChild(box);
+let all=[],i=0,sx=0;
+const show=k=>{i=(k+all.length)%all.length;big.src=all[i].src;box.style.display='flex'};
+document.addEventListener('click',e=>{
+const m=e.target.closest('a>img');
+if(!m)return;
+e.preventDefault();
+all=[...m.closest('details,#gal,section').querySelectorAll('a>img')];
+show(all.indexOf(m));
+});
+box.onclick=()=>{box.style.display='none'};
+box.ontouchstart=e=>{sx=e.touches[0].clientX};
+box.ontouchend=e=>{
+const d=e.changedTouches[0].clientX-sx;
+if(Math.abs(d)>50){e.preventDefault();show(i+(d<0?1:-1))}
+};
+const io=new IntersectionObserver(a=>a.forEach(x=>{
+if(!x.isIntersecting)return;
+x.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],700);
+io.unobserve(x.target);
+}));
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+const up=document.createElement('button');
+up.textContent='⬆';
+up.style.cssText='position:fixed;right:12px;bottom:12px;z-index:80;display:none';
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.body.appendChild(up);
+addEventListener('scroll',()=>{up.style.display=scrollY>400?'block':'none'});
+})();
+</script>
 </body>
 </html>
