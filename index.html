@@ -169,7 +169,7 @@ b.removeAttribute('href');b.removeAttribute('target');
 b.onclick=e=>{e.preventDefault();f.click()};
 f.onchange=async()=>{
 const label=b.textContent;let ok=0;
-b.textContent='আপলোড হচ্ছে...';
+b.textContent='আপলোড হবেই 🤨...';
 for(const x of f.files){
 const d=new FormData();
 d.append('file',x);d.append('upload_preset',PRESET);d.append('tags','fahim');
@@ -178,7 +178,7 @@ const r=await fetch('https://api.cloudinary.com/v1_1/'+CLOUD+'/auto/upload',{met
 if(r.ok)ok++;
 }catch(err){}
 }
-alert(f.files.length+'টার মধ্যে '+ok+'টা জমা হয়েছে');
+alert(f.files.length+'টার মধ্যে '+ok+' হয়েছে গো 🤭');
 b.textContent=label;f.value='';
 };
 })();
@@ -187,11 +187,11 @@ b.textContent=label;f.value='';
 (()=>{
 const base='https://res.cloudinary.com/sklyqzo8/';
 const btn=document.createElement('button');
-btn.textContent='আপলোড হওয়া ছবি দেখুন';
+btn.textContent='অন্য কোন ছবি দেখবা নাকি 😙';
 const box=document.createElement('div');
 document.getElementById('upload').append(btn,box);
 btn.onclick=async()=>{
-box.textContent='লোড হচ্ছে...';
+box.textContent='একটু অপেক্ষা করুন না 😩....';
 let h='';
 for(const t of ['image','video']){
 try{
@@ -203,7 +203,7 @@ h+=t==='image'?'<a href="'+u+'" target="_blank"><img src="'+u+'" style="width:10
 }
 }catch(e){}
 }
-box.innerHTML=h||'এখনো কিছু পাওয়া যায়নি';
+box.innerHTML=h||'কিছু পাই নাই ✋;
 };
 })();
 </script>
